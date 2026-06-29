@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .cont1 {
+            height: 100px;
+            width: 100px;
+            border: 2px solid black;
+        }
+
+        .cont2 {
+            height: 400px;
+            width: 500px;
+            border: 2px solid black;
+            background-color: white;
+        }
+
+        button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cont1">
+        <button id="bt1">Click Me</button><br>
+        <button id="btn2">Change Color</button>
+    </div>
+    <div class="cont2" id="box">
+
+    </div>
+</body>
+
+
+  <script>
+    let btn = document.getElementById('bt1');
+    let btn2 = document.getElementById('btn2');
+    let box = document.getElementById("box");
+
+    btn.addEventListener("click", () => {
+        box.innerHTML = "Swarnamayee Panda";
+        box.style.color = "yellow";
+    });
+
+    let colors = ["red", "green", "blue", "orange", "purple"];
+    let index = 0;
+    let intervalStarted = false;
+
+    btn2.addEventListener("click", () => {
+        if (!intervalStarted) {
+
+            // change immediately
+            box.style.backgroundColor = colors[index];
+            index++;
+
+            setInterval(() => {
+                box.style.backgroundColor = colors[index % colors.length];
+                index++;
+            }, 5000);
+
+            intervalStarted = true;
+        }
+    });
+</script>
+
+
+</html>

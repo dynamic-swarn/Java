@@ -1,0 +1,8 @@
+create table Lit(
+
+fname varchar2(40),
+fid number(10),
+fsalary number(10,2),
+faddress varchar2(20),
+fmobile number(10)
+);
